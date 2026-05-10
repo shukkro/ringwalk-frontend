@@ -1,0 +1,259 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --red: #D4231E;
+  --gold: #C8860A;
+  --bg: #0a0a0c;
+  --card: #111114;
+  --border: #1a1a1e;
+  --border2: #222226;
+  --text: #ffffff;
+  --muted: #555;
+  --dim: #333;
+}
+
+html, body { height: 100%; background: var(--bg); }
+body { font-family: 'DM Sans', sans-serif; color: var(--text); overflow-x: hidden; }
+::-webkit-scrollbar { width: 0; }
+button { font-family: inherit; cursor: pointer; }
+
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  position: relative;
+  background: var(--bg);
+}
+
+/* ── Header ── */
+.header {
+  padding: 52px 18px 14px;
+  background: linear-gradient(180deg, #0f0f12 55%, transparent);
+  position: sticky; top: 0; z-index: 20;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.header-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.logo { font-family: 'Bebas Neue', cursive; font-size: 26px; letter-spacing: 2px; }
+.red { color: var(--red); }
+.subtitle { font-size: 9px; color: #444; letter-spacing: 3px; margin-top: 1px; }
+.num-btn {
+  border: 1px solid var(--border2); border-radius: 20px;
+  padding: 7px 13px; font-size: 11px; font-weight: 700;
+  background: transparent; color: var(--muted); letter-spacing: 0.5px;
+  transition: all 0.15s;
+}
+.num-btn.active { background: var(--red); color: #fff; border-color: var(--red); }
+
+/* ── Tabs ── */
+.tabs { display: flex; gap: 3px; background: #111114; border-radius: 12px; padding: 3px; }
+.tab {
+  flex: 1; padding: 9px 0; border: none; border-radius: 9px;
+  font-size: 12px; font-weight: 700; letter-spacing: 0.5px;
+  background: transparent; color: var(--muted); transition: all 0.2s;
+  position: relative;
+}
+.tab.on { background: #fff; color: #000; }
+.badge {
+  position: absolute; top: 4px; right: 12px;
+  background: var(--red); color: #fff;
+  font-size: 9px; font-weight: 800;
+  border-radius: 10px; padding: 1px 5px;
+}
+
+/* ── Content area ── */
+.content { padding: 0 0 100px; }
+
+/* ── Filter pills ── */
+.filters { display: flex; gap: 6px; padding: 12px 18px; overflow-x: auto; }
+.pill {
+  flex-shrink: 0; padding: 6px 14px; border-radius: 20px;
+  border: 1px solid var(--border2);
+  font-size: 11px; font-weight: 700; letter-spacing: 0.5px;
+  background: transparent; color: var(--muted); transition: all 0.15s;
+}
+.pill.on { border-color: transparent; color: #fff; }
+.pill.on.all { background: #fff; color: #000; }
+
+/* ── Event card ── */
+.event-list { padding: 4px 12px; display: flex; flex-direction: column; gap: 10px; }
+.event-card {
+  background: var(--card); border-radius: 16px;
+  border: 1px solid var(--border); overflow: hidden;
+  animation: slideUp 0.2s ease;
+}
+.event-header { padding: 16px 16px; cursor: pointer; }
+.event-header:hover { background: rgba(255,255,255,0.02); }
+.event-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.event-meta { flex: 1; }
+.event-tags { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; }
+.org-tag {
+  font-size: 9px; font-weight: 800; letter-spacing: 1.5px;
+  padding: 3px 7px; border-radius: 5px; color: #fff;
+}
+.alarm-count { color: var(--red); font-size: 11px; font-weight: 700; }
+.event-name { font-family: 'Bebas Neue', cursive; font-size: 20px; letter-spacing: 0.5px; line-height: 1; }
+.event-time { font-size: 11px; color: var(--muted); margin-top: 5px; }
+.event-loc { font-size: 11px; color: var(--dim); margin-top: 2px; }
+.event-right { text-align: right; }
+.countdown { font-family: 'Bebas Neue', cursive; font-size: 15px; letter-spacing: 1px; }
+.chevron { color: #2a2a2e; font-size: 14px; margin-top: 10px; display: block; }
+
+/* ── Fights list ── */
+.fights { border-top: 1px solid var(--border); }
+.fight-row {
+  display: flex; align-items: center;
+  padding: 13px 16px;
+  border-bottom: 1px solid #161618;
+  transition: background 0.12s;
+}
+.fight-row:last-child { border-bottom: none; }
+.fight-row.on { background: rgba(212,35,30,0.05); }
+.fight-info { flex: 1; }
+.main-event-tag { font-size: 9px; font-weight: 800; color: var(--gold); letter-spacing: 2px; display: block; margin-bottom: 4px; }
+.fighters { font-size: 14px; font-weight: 600; line-height: 1.3; }
+.vs { color: #444; margin: 0 5px; font-weight: 400; font-size: 12px; }
+.weight { font-size: 11px; color: var(--muted); margin-top: 3px; }
+.est-time { font-size: 10px; color: #3a3a3e; margin-top: 3px; }
+.fight-actions { display: flex; gap: 7px; align-items: center; }
+.test-btn {
+  background: transparent; border: 1px solid var(--border2);
+  color: var(--muted); border-radius: 8px; padding: 5px 8px;
+  font-size: 10px; font-weight: 600;
+}
+.bell-btn {
+  border: none; border-radius: 10px; padding: 9px 10px;
+  display: flex; align-items: center; transition: transform 0.12s;
+}
+.bell-btn:active { transform: scale(0.88); }
+.bell-btn.on { background: var(--red); color: #fff; }
+.bell-btn.off { background: #1a1a1e; color: var(--muted); border: 1px solid var(--border2); }
+
+/* ── My Alarms ── */
+.alarms-wrap { padding: 16px 12px; }
+.alarms-header { font-size: 10px; color: #444; letter-spacing: 2.5px; padding: 4px 4px 12px; }
+.alarm-list { display: flex; flex-direction: column; gap: 8px; }
+.alarm-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 14px; padding: 14px 14px;
+  display: flex; align-items: center; gap: 12px;
+  animation: slideUp 0.2s ease;
+}
+.alarm-org-row { font-size: 10px; color: #444; margin-bottom: 5px; display: flex; align-items: center; gap: 6px; }
+.alarm-org-tag { font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 4px; color: #fff; }
+.alarm-fighters { font-size: 14px; font-weight: 600; }
+.alarm-time-row { font-size: 11px; color: var(--muted); margin-top: 4px; }
+.alarm-countdown { font-weight: 700; }
+.alarm-actions { display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; }
+.alarm-bell {
+  background: var(--red); border: none; border-radius: 8px;
+  padding: 8px 10px; color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  transition: transform 0.12s;
+}
+.alarm-bell:active { transform: scale(0.88); }
+
+/* ── Empty state ── */
+.empty { text-align: center; padding: 80px 24px; }
+.empty-icon { font-size: 48px; }
+.empty-title { font-family: 'Bebas Neue', cursive; font-size: 22px; letter-spacing: 1px; color: #444; margin-top: 16px; }
+.empty-sub { font-size: 13px; color: #333; margin-top: 8px; line-height: 1.7; }
+
+/* ── Loading ── */
+.loading { text-align: center; padding: 80px 24px; }
+.loading-icon { font-size: 36px; animation: pulse 1s infinite; }
+.loading-text { font-size: 11px; color: #444; letter-spacing: 2.5px; margin-top: 12px; }
+
+/* ── Bottom nav ── */
+.bottom-nav {
+  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 480px;
+  background: rgba(10,10,12,0.97);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid var(--border);
+  padding: 10px 0 30px;
+  display: flex; justify-content: space-around;
+}
+.nav-btn {
+  background: transparent; border: none;
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  color: #444; transition: color 0.15s; position: relative;
+  padding: 4px 24px;
+}
+.nav-btn.on { color: #fff; }
+.nav-icon { font-size: 20px; }
+.nav-label { font-size: 10px; font-weight: 600; letter-spacing: 0.5px; }
+.nav-badge {
+  position: absolute; top: 0; right: 10px;
+  background: var(--red); color: #fff;
+  font-size: 9px; font-weight: 800;
+  border-radius: 10px; padding: 1px 5px;
+}
+
+/* ── Phone modal ── */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 500;
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  display: flex; align-items: flex-end; justify-content: center;
+  animation: fadeIn 0.2s ease;
+}
+.modal {
+  background: var(--card); border-radius: 24px 24px 0 0;
+  padding: 28px 22px 48px; width: 100%; max-width: 480px;
+  border: 1px solid var(--border2); border-bottom: none;
+}
+.modal-title { font-family: 'Bebas Neue', cursive; font-size: 24px; letter-spacing: 1px; margin-bottom: 6px; }
+.modal-sub { color: var(--muted); font-size: 13px; margin-bottom: 22px; line-height: 1.5; }
+.modal-input {
+  width: 100%; padding: 15px; border-radius: 12px;
+  background: #1a1a1e; border: 1px solid var(--border2);
+  color: #fff; font-size: 17px; outline: none; font-family: inherit;
+}
+.modal-input:focus { border-color: var(--red); }
+.modal-btns { display: flex; gap: 10px; margin-top: 14px; }
+.modal-cancel {
+  flex: 1; padding: 15px; border-radius: 12px;
+  background: #1a1a1e; border: 1px solid var(--border2);
+  color: var(--muted); font-size: 14px;
+}
+.modal-save {
+  flex: 2; padding: 15px; border-radius: 12px;
+  background: var(--red); border: none;
+  color: #fff; font-size: 14px; font-weight: 700;
+}
+
+/* ── Alarm overlay ── */
+.overlay {
+  position: fixed; inset: 0; z-index: 999;
+  background: rgba(0,0,0,0.97);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  animation: fadeIn 0.3s ease;
+}
+.overlay-bell { font-size: 64px; }
+.overlay-label { color: #555; font-size: 10px; letter-spacing: 4px; margin-top: 28px; }
+.overlay-fighters {
+  font-family: 'Bebas Neue', cursive; font-size: 30px;
+  color: #fff; text-align: center; margin-top: 10px;
+  padding: 0 32px; line-height: 1.1;
+}
+.overlay-vs { color: #444; font-size: 18px; }
+.overlay-weight { color: #444; font-size: 12px; margin-top: 8px; }
+.overlay-dismiss {
+  margin-top: 52px; padding: 16px 52px;
+  background: var(--red); color: #fff;
+  border: none; border-radius: 40px;
+  font-size: 14px; font-weight: 800; letter-spacing: 2px;
+}
+
+/* ── Animations ── */
+@keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
+@keyframes slideUp { from { transform: translateY(14px); opacity: 0 } to { transform: translateY(0); opacity: 1 } }
+@keyframes pulse { 0%,100%{ opacity: 1 } 50%{ opacity: 0.3 } }
+@keyframes shake {
+  0%,100%{ transform: rotate(0deg) }
+  25%{ transform: rotate(-18deg) }
+  75%{ transform: rotate(18deg) }
+}
